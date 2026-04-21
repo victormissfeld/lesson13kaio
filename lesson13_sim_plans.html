@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 13 – SIM Card & Phone Plans</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #1a202c; }
+
+  header {
+    background: linear-gradient(135deg, #1a56db, #0e3a8a);
+    color: white;
+    padding: 32px 24px 24px;
+    text-align: center;
+  }
+  header .badge { background: #fbbf24; color: #1a202c; font-weight: 700; font-size: 12px; border-radius: 20px; padding: 4px 12px; display: inline-block; margin-bottom: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  header h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  header p { font-size: 14px; opacity: 0.85; }
+
+  .tabs { display: flex; overflow-x: auto; background: #1e3a8a; gap: 2px; padding: 0 8px; }
+  .tab-btn { flex-shrink: 0; padding: 12px 18px; background: transparent; border: none; color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: all .2s; white-space: nowrap; }
+  .tab-btn.active { color: white; border-bottom-color: #fbbf24; }
+  .tab-btn:hover { color: white; }
+
+  .content { max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card { background: white; border-radius: 14px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+  .card h2 { font-size: 18px; font-weight: 700; color: #1a56db; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .icon { font-size: 20px; }
+  .card p, .card li { font-size: 15px; line-height: 1.7; color: #374151; }
+  .card ul { padding-left: 18px; margin-top: 8px; }
+  .card ul li { margin-bottom: 6px; }
+
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .vocab-item { background: #eff6ff; border-left: 4px solid #1a56db; border-radius: 8px; padding: 12px 14px; }
+  .vocab-item .pv { font-weight: 700; color: #1a56db; font-size: 14px; }
+  .vocab-item .meaning { font-size: 13px; color: #4b5563; margin-top: 4px; }
+  .vocab-item .example { font-size: 12px; color: #6b7280; margin-top: 4px; font-style: italic; }
+
+  .grammar-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  .grammar-table th { background: #1a56db; color: white; padding: 10px; text-align: left; }
+  .grammar-table td { padding: 10px; border-bottom: 1px solid #e5e7eb; }
+  .grammar-table tr:nth-child(even) td { background: #f9fafb; }
+
+  .text-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; font-size: 15px; line-height: 1.8; color: #374151; margin-top: 10px; }
+  .text-box .highlight { background: #fef9c3; border-radius: 4px; padding: 1px 4px; font-weight: 600; }
+
+  /* Quiz */
+  .quiz-q { background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .quiz-q p { font-weight: 600; font-size: 15px; margin-bottom: 12px; }
+  .option-btn { display: block; width: 100%; text-align: left; background: #f1f5f9; border: 2px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; cursor: pointer; font-size: 14px; transition: all .15s; }
+  .option-btn:hover { background: #e0e7ff; border-color: #a5b4fc; }
+  .option-btn.correct { background: #dcfce7; border-color: #22c55e; color: #166534; font-weight: 700; }
+  .option-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+  .feedback { font-size: 13px; margin-top: 8px; font-weight: 600; padding: 6px 10px; border-radius: 6px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: #dcfce7; color: #166534; }
+  .feedback.no { background: #fee2e2; color: #991b1b; }
+
+  /* Speaking */
+  .speaking-card { background: linear-gradient(135deg, #1a56db11, #7c3aed11); border: 1px solid #c7d2fe; border-radius: 14px; padding: 22px; margin-bottom: 16px; }
+  .speaking-card h3 { font-size: 16px; font-weight: 700; color: #4338ca; margin-bottom: 10px; }
+  .speaking-card p { font-size: 14px; color: #374151; line-height: 1.6; }
+  .role-badge { display: inline-block; background: #4338ca; color: white; font-size: 11px; font-weight: 700; border-radius: 20px; padding: 2px 10px; margin-right: 6px; text-transform: uppercase; }
+
+  .plan-compare { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .plan-card { border-radius: 12px; padding: 16px; text-align: center; }
+  .plan-card.basic { background: #f0fdf4; border: 2px solid #86efac; }
+  .plan-card.standard { background: #eff6ff; border: 2px solid #93c5fd; }
+  .plan-card.premium { background: #faf5ff; border: 2px solid #c4b5fd; }
+  .plan-card .plan-name { font-weight: 800; font-size: 15px; margin-bottom: 8px; }
+  .plan-card .plan-price { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+  .plan-card ul { list-style: none; text-align: left; font-size: 13px; padding: 0; }
+  .plan-card ul li::before { content: '✓ '; color: #22c55e; font-weight: 700; }
+
+  @media (max-width: 600px) {
+    .plan-compare { grid-template-columns: 1fr; }
+    .vocab-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">📱 Lesson 13</div>
+  <h1>SIM Card & Phone Plans</h1>
+  <p>Comparatives · Phrasal Verbs · Speaking Output: Compare & Decide</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('warmup')">🔥 Warm-up</button>
+  <button class="tab-btn" onclick="showTab('vocab')">📖 Phrasal Verbs</button>
+  <button class="tab-btn" onclick="showTab('grammar')">✏️ Grammar</button>
+  <button class="tab-btn" onclick="showTab('text')">📄 Text-base</button>
+  <button class="tab-btn" onclick="showTab('quiz')">🧠 Quiz</button>
+  <button class="tab-btn" onclick="showTab('speaking')">🎙️ Speaking</button>
+</div>
+
+<div class="content">
+
+  <!-- WARM-UP -->
+  <div id="warmup" class="section active">
+    <div class="card">
+      <h2><span class="icon">🔥</span> Warm-up Questions</h2>
+      <p>Discuss with your teacher or think about these questions:</p>
+      <ul>
+        <li>Do you use a prepaid or postpaid phone plan? Why?</li>
+        <li>What's the most important feature in a phone plan for you? (data, calls, price?)</li>
+        <li>Have you ever switched phone carriers? What happened?</li>
+        <li>What's the difference between a SIM card and an eSIM?</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2><span class="icon">💡</span> Key Vocabulary Preview</h2>
+      <div class="vocab-grid">
+        <div class="vocab-item"><div class="pv">SIM card</div><div class="meaning">Chip that connects your phone to a network</div></div>
+        <div class="vocab-item"><div class="pv">carrier / provider</div><div class="meaning">The company that offers phone service (e.g. Vivo, Claro)</div></div>
+        <div class="vocab-item"><div class="pv">data cap</div><div class="meaning">Maximum amount of internet data in a plan</div></div>
+        <div class="vocab-item"><div class="pv">roaming</div><div class="meaning">Using your phone abroad with extra charges</div></div>
+        <div class="vocab-item"><div class="pv">unlimited</div><div class="meaning">No limit on usage (calls, data, etc.)</div></div>
+        <div class="vocab-item"><div class="pv">contract / prepaid</div><div class="meaning">Monthly plan vs. pay-as-you-go</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHRASAL VERBS -->
+  <div id="vocab" class="section">
+    <div class="card">
+      <h2><span class="icon">📖</span> Phrasal Verbs of the Day</h2>
+      <p>All connected to the topic of <strong>phone plans & choices</strong>. Study each one with its meaning and example.</p>
+      <div class="vocab-grid" style="margin-top:16px">
+        <div class="vocab-item">
+          <div class="pv">come in (A)</div>
+          <div class="meaning">to be available in a certain option/form</div>
+          <div class="example">"Does this plan come in a prepaid version?"</div>
+        </div>
+        <div class="vocab-item">
+          <div class="pv">get around (A)</div>
+          <div class="meaning">to avoid or find a way past a problem</div>
+          <div class="example">"How can I get around the data limit?"</div>
+        </div>
+        <div class="vocab-item">
+          <div class="pv">get into (A)</div>
+          <div class="meaning">to become interested in / to access something</div>
+          <div class="example">"I got into this plan because of the price."</div>
+        </div>
+        <div class="vocab-item">
+          <div class="pv">give away (A)</div>
+          <div class="meaning">to offer something for free as a bonus</div>
+          <div class="example">"They give away 5GB of extra data every month."</div>
+        </div>
+        <div class="vocab-item">
+          <div class="pv">go on (A)</div>
+          <div class="meaning">to be based on / to use as a guide</div>
+          <div class="example">"What are you going on to make your decision?"</div>
+        </div>
+        <div class="vocab-item">
+          <div class="pv">go over (A)</div>
+          <div class="meaning">to exceed a limit; to review something</div>
+          <div class="example">"If you go over your data cap, they charge extra."</div>
+        </div>
+        <div class="vocab-item">
+          <div class="pv">look at (A)</div>
+          <div class="meaning">to consider / examine an option</div>
+          <div class="example">"Let's look at the Premium plan more carefully."</div>
+        </div>
+        <div class="vocab-item">
+          <div class="pv">look for (A)</div>
+          <div class="meaning">to search for something specific</div>
+          <div class="example">"I'm looking for a plan with good roaming options."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRAMMAR -->
+  <div id="grammar" class="section">
+    <div class="card">
+      <h2><span class="icon">✏️</span> Microgrammar: Light Comparatives</h2>
+      <p>Use comparatives to talk about phone plans and make choices.</p>
+      <table class="grammar-table">
+        <tr><th>Structure</th><th>Example</th></tr>
+        <tr><td><strong>adj + -er than</strong></td><td>The Basic plan is <em>cheaper than</em> the Premium.</td></tr>
+        <tr><td><strong>more + adj + than</strong></td><td>This carrier is <em>more reliable than</em> the others.</td></tr>
+        <tr><td><strong>less + adj + than</strong></td><td>The data cap is <em>less generous than</em> I expected.</td></tr>
+        <tr><td><strong>not as + adj + as</strong></td><td>The Basic plan is <em>not as fast as</em> the Premium.</td></tr>
+        <tr><td><strong>a bit / much / far + comparative</strong></td><td>It's <em>a bit more expensive</em>, but far better.</td></tr>
+        <tr><td><strong>the + superlative</strong></td><td>This is <em>the best value</em> plan available.</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2><span class="icon">🔧</span> Practice: Fill in the blanks</h2>
+      <p>Complete with a comparative or superlative form:</p>
+      <ul>
+        <li>Plan B is ________ (expensive) than Plan A, but it has more data.</li>
+        <li>This is ________ (good) plan I've ever seen for travelers.</li>
+        <li>The Standard plan is not as ________ (fast) as the Premium.</li>
+        <li>Roaming fees are ________ (high) with carrier X ________ carrier Y.</li>
+        <li>I'm looking for something a bit ________ (affordable) than this.</li>
+      </ul>
+      <p style="margin-top:14px; font-size:13px; color:#6b7280;"><em>Answers: more expensive / the best / fast / higher than / more affordable</em></p>
+    </div>
+  </div>
+
+  <!-- TEXT BASE -->
+  <div id="text" class="section">
+    <div class="card">
+      <h2><span class="icon">📄</span> Text-base: Mini Review – Phone Plans</h2>
+      <p>Read the mini review below. <strong>Clique em qualquer palavra</strong> para ver a tradução em português. Phrasal verbs estão <span class="highlight">destacados</span>.</p>
+      <div class="text-box" id="textbox-content"></div>
+    </div>
+    <div class="card">
+      <h2><span class="icon">🗂️</span> Comprehension Questions</h2>
+      <ul>
+        <li>What happens if you go over the data limit on the Basic Plan?</li>
+        <li>What does the Standard Plan give away as a loyalty bonus?</li>
+        <li>Which plan has the best roaming option?</li>
+        <li>What criteria does the writer use to make their decision?</li>
+        <li>Find 3 phrasal verbs in the text and explain them in your own words.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TRANSLATION POPUP -->
+  <div id="transl-popup" style="display:none; position:fixed; z-index:9999; background:white; border-radius:12px; padding:14px 18px; box-shadow:0 8px 30px rgba(0,0,0,0.18); min-width:180px; max-width:260px; border-top:4px solid #1a56db;">
+    <div id="transl-word" style="font-weight:800; font-size:15px; color:#1a56db; margin-bottom:4px;"></div>
+    <div id="transl-result" style="font-size:14px; color:#374151; line-height:1.5;"></div>
+    <div id="transl-loading" style="font-size:13px; color:#9ca3af; display:none;">⏳ Traduzindo...</div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="section">
+    <div class="card">
+      <h2><span class="icon">🧠</span> Quick Quiz</h2>
+      <p>Test your knowledge from this lesson!</p>
+    </div>
+
+    <div class="quiz-q" id="q1">
+      <p>1. "The plan ________ in a prepaid version." Which phrasal verb fits?</p>
+      <button class="option-btn" onclick="answer('q1',this,false,'goes over means to exceed a limit — e.g. &quot;you went over your data cap.&quot; It doesn\'t describe availability. ✅ The correct answer is <strong>comes in</strong> — used when something is available in a certain form or option.')">goes over</button>
+      <button class="option-btn" onclick="answer('q1',this,true,'')">comes in</button>
+      <button class="option-btn" onclick="answer('q1',this,false,'gives away means to offer something for free — e.g. &quot;they give away 3GB as a bonus.&quot; It doesn\'t describe availability. ✅ The correct answer is <strong>comes in</strong> — used when something is available in a certain form or option.')">gives away</button>
+      <div class="feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-q" id="q2">
+      <p>2. Which sentence uses a comparative correctly?</p>
+      <button class="option-btn" onclick="answer('q2',this,false,'&quot;More cheap&quot; is wrong. Short adjectives (1–2 syllables) like <em>cheap</em> use the <strong>-er</strong> suffix, not &quot;more.&quot; ✅ The correct form is <strong>cheaper than</strong>.')">This plan is more cheap than the other.</button>
+      <button class="option-btn" onclick="answer('q2',this,true,'')">This plan is cheaper than the other.</button>
+      <button class="option-btn" onclick="answer('q2',this,false,'&quot;More cheaper&quot; is a double comparative — never use both <em>more</em> and <em>-er</em> together. That\'s a very common mistake! ✅ The correct form is simply <strong>cheaper than</strong>.')">This plan is more cheaper than the other.</button>
+      <div class="feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-q" id="q3">
+      <p>3. "If you ________ your data cap, extra charges apply."</p>
+      <button class="option-btn" onclick="answer('q3',this,false,'Look at means to examine or consider something — e.g. &quot;Let\'s look at the Premium plan.&quot; It doesn\'t convey the idea of exceeding a limit. ✅ The correct answer is <strong>go over</strong> — to exceed a set limit.')">look at</button>
+      <button class="option-btn" onclick="answer('q3',this,false,'Get into means to become interested in or access something — e.g. &quot;I got into this plan after good reviews.&quot; It doesn\'t fit the idea of exceeding a limit. ✅ The correct answer is <strong>go over</strong>.')">get into</button>
+      <button class="option-btn" onclick="answer('q3',this,true,'')">go over</button>
+      <div class="feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="quiz-q" id="q4">
+      <p>4. "I'm ________ a plan with good international roaming." Which phrasal verb fits?</p>
+      <button class="option-btn" onclick="answer('q4',this,true,'')">looking for</button>
+      <button class="option-btn" onclick="answer('q4',this,false,'Going on means using something as a basis for a decision — e.g. &quot;What are you going on to choose?&quot; It doesn\'t express the act of searching. ✅ The correct answer is <strong>looking for</strong> — to search for something specific.')">going on</button>
+      <button class="option-btn" onclick="answer('q4',this,false,'Getting around means finding a way to avoid a problem — e.g. &quot;How can I get around the data limit?&quot; It doesn\'t mean searching. ✅ The correct answer is <strong>looking for</strong> — to search for something.')">getting around</button>
+      <div class="feedback" id="q4-fb"></div>
+    </div>
+
+    <div class="quiz-q" id="q5">
+      <p>5. How do you say "não tão bom quanto" in English using a comparative?</p>
+      <button class="option-btn" onclick="answer('q5',this,false,'&quot;More good&quot; is incorrect — <em>good</em> is irregular. Its comparative is <strong>better</strong>, not &quot;more good.&quot; But the structure here also doesn\'t match &quot;não tão ... quanto.&quot; ✅ The correct structure is <strong>not as good as</strong>.')">more good than</button>
+      <button class="option-btn" onclick="answer('q5',this,false,'&quot;Less better&quot; mixes two different comparative structures incorrectly. <em>Better</em> is already a comparative — you can\'t add <em>less</em> to it. ✅ The correct structure is <strong>not as good as</strong>, which is the standard way to say &quot;não tão bom quanto.&quot;')">less better than</button>
+      <button class="option-btn" onclick="answer('q5',this,true,'')">not as good as</button>
+      <div class="feedback" id="q5-fb"></div>
+    </div>
+  </div>
+
+  <!-- SPEAKING -->
+  <div id="speaking" class="section">
+    <div class="card">
+      <h2><span class="icon">🎙️</span> Speaking Output: Compare & Decide</h2>
+      <p>Your goal: compare two or three plans and make a decision using comparatives and phrasal verbs.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">📊</span> The Plans (use these to compare!)</h2>
+      <div class="plan-compare">
+        <div class="plan-card basic">
+          <div class="plan-name">🟢 Basic</div>
+          <div class="plan-price">R$35/mo</div>
+          <ul>
+            <li>5GB data</li>
+            <li>100 min calls</li>
+            <li>No roaming</li>
+            <li>Prepaid option</li>
+          </ul>
+        </div>
+        <div class="plan-card standard">
+          <div class="plan-name">🔵 Standard</div>
+          <div class="plan-price">R$55/mo</div>
+          <ul>
+            <li>15GB data</li>
+            <li>Unlimited calls</li>
+            <li>Limited roaming</li>
+            <li>+3GB bonus</li>
+          </ul>
+        </div>
+        <div class="plan-card premium">
+          <div class="plan-name">🟣 Premium</div>
+          <div class="plan-price">R$89/mo</div>
+          <ul>
+            <li>Unlimited data</li>
+            <li>Unlimited calls</li>
+            <li>Full roaming</li>
+            <li>Priority network</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="speaking-card">
+      <h3>🎯 Task 1 – Mini Presentation (1–2 min)</h3>
+      <p>Choose one of the plans above. Present it to your partner using at least <strong>3 comparatives</strong> and <strong>2 phrasal verbs</strong>. Try to convince them it's the best option!</p>
+    </div>
+
+    <div class="speaking-card">
+      <h3>🎭 Task 2 – Roleplay: Customer & Sales Agent</h3>
+      <p><span class="role-badge">Student A</span> You are a customer looking for a new phone plan. You travel a lot and use a lot of data. Ask questions and compare options.</p>
+      <p style="margin-top:8px"><span class="role-badge">Student B</span> You are a sales agent. Present the plans, highlight their advantages and try to close the sale. Use phrasal verbs naturally.</p>
+    </div>
+
+    <div class="speaking-card">
+      <h3>📝 Task 3 – Mini Review (written or spoken)</h3>
+      <p>Write or record a 5–8 sentence mini review of a phone plan (real or fictional). Use the text-base as a model. Include: at least 2 comparatives, 2 phrasal verbs, and your final recommendation.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">💬</span> Useful Language for Speaking</h2>
+      <ul>
+        <li><em>"I'm looking for something that..."</em></li>
+        <li><em>"This plan comes in a prepaid version, which is..."</em></li>
+        <li><em>"It's a bit more expensive, but far more reliable."</em></li>
+        <li><em>"If you go over your limit, they charge extra."</em></li>
+        <li><em>"What are you going on when making this choice?"</em></li>
+        <li><em>"They give away extra data as a loyalty bonus."</em></li>
+        <li><em>"Compared to the Basic plan, this one is much more..."</em></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── Tab switcher ──────────────────────────────────────────────────────────────
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── Quiz answer handler ───────────────────────────────────────────────────────
+function answer(qId, btn, isCorrect, explanation) {
+  const q = document.getElementById(qId);
+  const btns = q.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById(qId + '-fb');
+  if (isCorrect) {
+    btn.classList.add('correct');
+    fb.innerHTML = '✅ Correct! Well done!';
+    fb.className = 'feedback show ok';
+  } else {
+    btn.classList.add('wrong');
+    btns.forEach(b => {
+      if (b.getAttribute('data-correct') === 'true') b.classList.add('correct');
+    });
+    fb.innerHTML = '❌ ' + explanation;
+    fb.className = 'feedback show no';
+  }
+}
+
+// ── Text-base: tokenised paragraphs ──────────────────────────────────────────
+const paragraphs = [
+  [{t:"I've"},{t:"been"},{t:"looking for",h:1},{t:"a"},{t:"new"},{t:"phone"},{t:"plan"},{t:"for"},{t:"a"},{t:"while"},{t:"now,"},{t:"and"},{t:"I"},{t:"finally"},{t:"decided"},{t:"to"},{t:"look at",h:1},{t:"three"},{t:"options"},{t:"from"},{t:"different"},{t:"carriers."}],
+  [{t:"The"},{t:"Basic",b:1},{t:"Plan",b:1},{t:"is"},{t:"the"},{t:"cheapest",h:1},{t:"of"},{t:"the"},{t:"three"},{t:"—"},{t:"only"},{t:"R$35/month."},{t:"It"},{t:"comes in",h:1},{t:"both"},{t:"prepaid"},{t:"and"},{t:"postpaid"},{t:"versions."},{t:"However,"},{t:"the"},{t:"data"},{t:"cap"},{t:"is"},{t:"much"},{t:"lower than",h:1},{t:"the"},{t:"others,"},{t:"and"},{t:"if"},{t:"you"},{t:"go over",h:1},{t:"the"},{t:"limit,"},{t:"the"},{t:"speed"},{t:"drops"},{t:"to"},{t:"almost"},{t:"nothing."}],
+  [{t:"The"},{t:"Standard",b:1},{t:"Plan",b:1},{t:"is"},{t:"a bit more expensive",h:1},{t:"at"},{t:"R$55/month,"},{t:"but"},{t:"it's"},{t:"far more reliable",h:1},{t:"."},{t:"The"},{t:"carrier"},{t:"gives away",h:1},{t:"an"},{t:"extra"},{t:"3GB"},{t:"every"},{t:"month"},{t:"as"},{t:"a"},{t:"loyalty"},{t:"bonus."}],
+  [{t:"The"},{t:"Premium",b:1},{t:"Plan",b:1},{t:"is"},{t:"the"},{t:"most complete",h:1},{t:"option."},{t:"It"},{t:"includes"},{t:"unlimited"},{t:"calls"},{t:"and"},{t:"more generous",h:1},{t:"roaming."},{t:"I"},{t:"got into",h:1},{t:"this"},{t:"plan"},{t:"after"},{t:"reading"},{t:"good"},{t:"reviews"},{t:"online."}],
+  [{t:"What"},{t:"am"},{t:"I"},{t:"going on",h:1},{t:"?"},{t:"Mostly"},{t:"price"},{t:"and"},{t:"data"},{t:"quality."},{t:"There's"},{t:"no"},{t:"easy"},{t:"way"},{t:"to"},{t:"get around",h:1},{t:"the"},{t:"fact"},{t:"that"},{t:"better"},{t:"plans"},{t:"cost"},{t:"more"},{t:"—"},{t:"but"},{t:"the"},{t:"value"},{t:"is"},{t:"worth"},{t:"it."}]
+];
+
+function buildText() {
+  const box = document.getElementById('textbox-content');
+  if (!box) return;
+  box.innerHTML = '';
+  paragraphs.forEach((words, pi) => {
+    const p = document.createElement('p');
+    words.forEach(w => {
+      const span = document.createElement('span');
+      const display = w.t + ' ';
+      span.textContent = display;
+      span.style.cursor = 'pointer';
+      span.style.borderRadius = '3px';
+      span.style.transition = 'background .15s';
+      span.style.display = 'inline';
+      if (w.h) {
+        span.style.background = '#fef9c3';
+        span.style.padding = '1px 3px';
+        span.style.fontWeight = '600';
+      }
+      if (w.b) span.style.fontWeight = '700';
+      if (!w.h) {
+        span.addEventListener('mouseenter', () => span.style.background = '#dbeafe');
+        span.addEventListener('mouseleave', () => span.style.background = '');
+      } else {
+        span.addEventListener('mouseenter', () => span.style.outline = '2px solid #f59e0b');
+        span.addEventListener('mouseleave', () => span.style.outline = '');
+      }
+      const clean = w.t.replace(/[,\.!?—]/g, '').trim();
+      span.addEventListener('click', e => { e.stopPropagation(); showTranslation(clean, w.t, e); });
+      p.appendChild(span);
+    });
+    box.appendChild(p);
+    if (pi < paragraphs.length - 1) box.appendChild(document.createElement('br'));
+  });
+}
+
+// ── Translation popup ─────────────────────────────────────────────────────────
+const cache = {};
+
+function getPopup() { return document.getElementById('transl-popup'); }
+function getWEl()   { return document.getElementById('transl-word'); }
+function getREl()   { return document.getElementById('transl-result'); }
+function getLEl()   { return document.getElementById('transl-loading'); }
+
+function positionPopup(popup, e) {
+  const pw = 260, ph = 100;
+  const left = (e.clientX + pw + 16 > window.innerWidth) ? e.clientX - pw - 8 : e.clientX + 14;
+  const top  = (e.clientY + ph + 16 > window.innerHeight) ? e.clientY - ph - 8 : e.clientY + 14;
+  popup.style.left = left + 'px';
+  popup.style.top  = top  + 'px';
+}
+
+async function showTranslation(clean, original, e) {
+  const popup = getPopup();
+  const wEl = getWEl(), rEl = getREl(), lEl = getLEl();
+  wEl.textContent = original;
+  rEl.innerHTML = '';
+  lEl.style.display = 'block';
+  popup.style.display = 'block';
+  positionPopup(popup, e);
+
+  if (cache[clean]) {
+    lEl.style.display = 'none';
+    rEl.innerHTML = cache[clean];
+    return;
+  }
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 120,
+        messages: [{
+          role: "user",
+          content: `You are a compact English–Portuguese (Brazilian) dictionary for English learners.
+The student clicked: "${clean}"
+Context: a text about phone plans and SIM cards.
+
+Reply ONLY in this exact format, nothing else:
+🇧🇷 <tradução em português>
+📝 <one short English example sentence>`
+        }]
+      })
+    });
+    const data = await res.json();
+    const text = (data.content?.[0]?.text || 'Tradução não disponível.').trim();
+    cache[clean] = text.replace(/\n/g, '<br>');
+    lEl.style.display = 'none';
+    rEl.innerHTML = cache[clean];
+  } catch {
+    lEl.style.display = 'none';
+    rEl.textContent = 'Erro ao traduzir. Tente novamente.';
+  }
+}
+
+document.addEventListener('click', () => {
+  const p = getPopup();
+  if (p) p.style.display = 'none';
+});
+
+buildText();
+</script>
+</body>
+</html>
